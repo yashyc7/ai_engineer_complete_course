@@ -1,4 +1,3 @@
-
 import os
 
 from dotenv import load_dotenv
@@ -27,30 +26,20 @@ if not OPENAI_MODEL_NAME:
     raise ValueError("OPENAI_MODEL_NAME is missing from .env")
 
 # Step 5: Define conversation
-system_message = {
-    "role": "system",
-    "content": "You are my sweet girlfriend!"
-}
+system_message = {"role": "system", "content": "You are my sweet girlfriend!"}
 
-user_message = {
-    "role": "user",
-    "content": "Hey, I love you"
-}
+user_message = {"role": "user", "content": "Hey, I love you"}
 
 messages = [system_message, user_message]
 
 # Step 6: Initialize client and send request
 try:
-    client = OpenAI(
-        base_url=OPENAI_BASE_URL,
-        api_key=OPENAI_API_KEY
-    )
+    client = OpenAI(base_url=OPENAI_BASE_URL, api_key=OPENAI_API_KEY)
 
     print("OpenAI client initialized successfully!")
 
     response = client.chat.completions.create(
-        messages=messages,
-        model=OPENAI_MODEL_NAME
+        messages=messages, model=OPENAI_MODEL_NAME
     )
 
     print("\nAssistant response:")

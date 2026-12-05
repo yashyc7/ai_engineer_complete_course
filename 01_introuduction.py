@@ -1,7 +1,6 @@
 from openai import OpenAI
 
-client = OpenAI(base_url='http://127.0.0.1:8080',api_key='not-needed'
-)
+client = OpenAI(base_url="http://127.0.0.1:8080", api_key="not-needed")
 
 
 message = {
@@ -14,7 +13,7 @@ messages = [message]
 try:
     response = client.chat.completions.create(
         messages=messages,
-        model='Qwen/Qwen3.5-2B',
+        model="Qwen/Qwen3.5-2B",
     )
 
     print(response.choices[0].message.content)

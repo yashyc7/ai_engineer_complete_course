@@ -25,7 +25,9 @@ prompts = [prompt_1, prompt_2, prompt_3]
 
 for prompt in prompts:
     message = [prompt]
-    response = client.chat.completions.create(messages=message, model=OPENAI_MODEL_NAME,max_completion_tokens=70)
+    response = client.chat.completions.create(
+        messages=message, model=OPENAI_MODEL_NAME, max_completion_tokens=70
+    )
     print(response.choices[0].message.content)
     print()
     usage = response.usage
@@ -34,7 +36,7 @@ for prompt in prompts:
     )
 
 # if we give here the max tokens arg it would limit response
-#response = client.chat.completions.create(messages=message, model=OPENAI_MODEL_NAME,max_tokens=50)
+# response = client.chat.completions.create(messages=message, model=OPENAI_MODEL_NAME,max_tokens=50)
 # if naturally stop then the finish reason would be "stop"
 # for eg see here
 #  prompt-> hi
@@ -43,9 +45,9 @@ for prompt in prompts:
 # total tokens = 5+10 finish reason = stop
 
 
-#****************************************************************************************************************************************************    
+# ****************************************************************************************************************************************************
 
-    # but in this case we used the max_token argument which forcefully stop the model to answer which would be is "length"
+# but in this case we used the max_token argument which forcefully stop the model to answer which would be is "length"
 #     That's an excellent question, as the answer has two very different, yet fascinating, meanings depending on the context.
 
 # The most common answers are:
