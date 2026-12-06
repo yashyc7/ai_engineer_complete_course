@@ -43,7 +43,6 @@ import os
 
 from dotenv import load_dotenv
 from openai import OpenAI
-from pydantic import BaseModel
 
 # Step 1: Load environment variables
 dotenv_loaded = load_dotenv()
