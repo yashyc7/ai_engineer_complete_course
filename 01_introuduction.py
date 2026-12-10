@@ -1,4 +1,5 @@
 from openai import OpenAI
+import openai
 
 client = OpenAI(base_url="http://127.0.0.1:8080", api_key="not-needed")
 
@@ -18,6 +19,6 @@ try:
 
     print(response.choices[0].message.content)
 
-except Exception as e:
+except openai.BadRequestError as e:
     print(f"An error occurred while calling the  API,{e}")
     print(e)
