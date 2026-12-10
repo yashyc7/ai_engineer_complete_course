@@ -11,8 +11,10 @@ requires-python = ">=3.11"
 dependencies = [
     "groq>=1.7.0",
     "openai>=3.16.2",
+    "pypdf2>=3.0.1",
     "python-dotenv>=1.2.3",
     "ruff>=0.17.6",
+    "streamlit>=1.68.0",
 ]
 
 [tool.uv]
