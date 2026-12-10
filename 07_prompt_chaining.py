@@ -168,8 +168,11 @@ def step1_resume_extraction():
     Extract the skills from the resume. 
     {RESUME_TEXT}
     """
+    answer = ask_llm(system_prompt, user_prompt)
 
-    return ask_llm(system_prompt, user_prompt)
+    print("step 1 ans", answer)
+
+    return answer
 
 
 def step2_jd_extract():
@@ -187,14 +190,15 @@ def step2_jd_extract():
     Extract the skills from the Job description. 
     {JOB_DESCRIPTION}
     """
-
-    return ask_llm(system_prompt, user_prompt)
+    answer = ask_llm(system_prompt, user_prompt)
+    print("step 2 ans", answer)
+    return answer
 
 
 def step3_match(candidate, jd):
     system_prompt = """
     You are a professional hr assistant.
-    compare the skills of the candidate and the skills required in the Job description  and produce a final score between 1 and 100. 
+    compare the skills of the candidate and the skills required in the Job description  and produce a final score between 1 and 100 with calculations. 
     also produce a short verdice weather the candidate is a good fit for the role. 
     """
     user_prompt = f"""
